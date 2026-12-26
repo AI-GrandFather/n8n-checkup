@@ -25,6 +25,13 @@ test('the example shows each problem once', () => {
   assert.deepEqual(rules(w), ['no-alert', 'secret', 'missing-step', 'placeholder', 'hidden-failure', 'open-webhook', 'sent-twice', 'no-retry']);
 });
 
+test('Slack: a channel or person must be chosen, in the format the version needs', () => {
+  const slack = (parameters, typeVersion = 2.2) => rules(flow([hook, step('Tell', 'slack', parameters, { typeVersion })])).includes('slack-no-channel');
+  assert.ok(slack({ channel: '#ops', text: 'Hi' }) && slack({ text: 'Hi' }));
+  assert.ok(!slack({ select: 'channel', channelId: { __rl: true, mode: 'name', value: '#ops' }, text: 'Hi' }) && !slack({ select: 'user', user: 'U1' }));
+  assert.ok(!slack({ channel: '#ops', text: 'Hi' }, 1) && !slack({ resource: 'channel', operation: 'create', channelId: 'new' }) && !slack({ operation: 'update' }));
+});
+
 test('no alert: only for workflows that run by themselves', () => {
   const quiet = { settings: { executionOrder: 'v1' } };
   assert.ok(rules(flow([hook], quiet)).includes('no-alert'));

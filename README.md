@@ -35,6 +35,7 @@ npx github:AI-GrandFather/n8n-checkup workflows/ --strict
 | | `missing-step` | An expression asks for a step that was renamed or deleted |
 | | `broken-line` | A line leads to a step that is gone |
 | | `placeholder` | `YOUR_API_KEY` and similar text was never filled in |
+| | `slack-no-channel` | A Slack step has no channel or person chosen, so n8n won't switch the workflow on |
 | | `sql` | Text from outside goes straight into a database command |
 | | `one-round-loop` | Nothing leads back to the loop, so only the first batch is handled |
 | **Should fix** | `open-webhook` | Anyone with the web address can start it |
@@ -57,6 +58,8 @@ I ran it on [a popular public collection](https://github.com/enescingoz/awesome-
 - 38 still have text like `YOUR_API_KEY` in a step (fair for a template, bad in a live workflow)
 - 28 have steps that hide their own failures
 - 4 ask for a step that doesn't exist
+
+I also ran the Slack rule on 193 Slack workflows from n8n's own template library: 15 have a Slack step with no channel. I confirmed in n8n 3.7.6 that it refuses to switch such a workflow on.
 
 ## What it can't see
 
