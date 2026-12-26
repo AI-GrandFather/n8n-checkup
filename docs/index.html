@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>n8n checkup: find what will go wrong in your n8n workflow, free</title>
+<meta name="description" content="Drop in an n8n workflow and see what will go wrong, in plain words: no error alert, keys left inside, open webhooks, emails sent twice. Nothing is uploaded.">
+<meta property="og:title" content="What will go wrong in your n8n workflow?">
+<meta property="og:description" content="Drop in a workflow and get a plain list of what to fix. Free, and nothing is uploaded.">
+<meta property="og:image" content="https://ai-grandfather.github.io/n8n-checkup/screenshot.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171214" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./" aria-label="n8n-checkup"><img src="icon.svg" alt="" width="28" height="28"><span>n8n-checkup</span></a><nav><a href="https://github.com/AI-GrandFather/n8n-checkup">GitHub</a><a href="https://atharbuilds.com">Fix it for me</a></nav></header>
+<main>
+  <h1>Find out what will break before your client does.</h1>
+  <p class="lead">Drop in an n8n workflow. You get a plain list of what will go wrong and how to fix it.</p>
+  <label class="drop" id="drop"><input type="file" id="file" accept=".json,application/json" multiple><strong>Choose your workflow files</strong><span>In n8n: three dots, then Download. You can also drop several files here.</span></label>
+  <textarea id="paste" rows="1" spellcheck="false" aria-label="Or paste a workflow" placeholder="Or paste a workflow here"></textarea>
+  <p class="private">Your workflow stays on this device. It is read by this page, not run and not sent anywhere.</p>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p id="sample" class="dim">This is a sample, so you can see what you get.</p>
+  <section id="result" aria-label="Result"></section>
+  <section class="foot">
+    <h2>What it can’t see</h2>
+    <p>It reads the workflow, but doesn’t run it. So it can’t tell whether your logic is right, whether a login has expired, or what the other service sends back. Some findings may be on purpose. You decide.</p>
+    <h2>Check a whole folder</h2>
+    <pre tabindex="0"><code>npx github:AI-GrandFather/n8n-checkup my-workflows/</code></pre>
+    <h2>Want it fixed for you?</h2>
+    <p>I repair and look after n8n workflows for agencies, for a fixed price. Send me the result: <a href="mailto:athar@atharbuilds.com">athar@atharbuilds.com</a>.</p>
+    <p class="dim">MIT licensed, by <a href="https://atharbuilds.com">Athar Builds</a>. Not affiliated with n8n.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

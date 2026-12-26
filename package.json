@@ -1,0 +1,43 @@
+{
+  "name": "n8n-checkup",
+  "version": "0.1.0",
+  "description": "Find out what will go wrong in an n8n workflow, in plain words: no error alert, keys left inside, open webhooks, steps that don't exist, emails sent twice.",
+  "type": "module",
+  "bin": {
+    "n8n-checkup": "bin/n8n-checkup.js"
+  },
+  "exports": "./src/core.js",
+  "files": [
+    "bin",
+    "src",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node docs/build.js"
+  },
+  "keywords": [
+    "n8n",
+    "n8n-workflow",
+    "workflow",
+    "automation",
+    "audit",
+    "linter",
+    "checker",
+    "webhook",
+    "error-handling",
+    "no-code",
+    "agency"
+  ],
+  "author": "Mian Muhammad Athar <athar@atharbuilds.com> (https://atharbuilds.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AI-GrandFather/n8n-checkup.git"
+  },
+  "homepage": "https://ai-grandfather.github.io/n8n-checkup/",
+  "bugs": "https://github.com/AI-GrandFather/n8n-checkup/issues"
+}
